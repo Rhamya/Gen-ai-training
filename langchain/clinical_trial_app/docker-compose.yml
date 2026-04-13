@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: clinical-trial-db
+    environment:
+      POSTGRES_USER: trial_admin
+      POSTGRES_PASSWORD: clinical_trial_dev_password
+      POSTGRES_DB: clinical_trial_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trial_admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: clinical-trial-cache
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: clinical-trial-app
+    environment:
+      DATABASE_URL: postgresql+psycopg://trial_admin:clinical_trial_dev_password@postgres:5432/clinical_trial_db
+      REDIS_URL: redis://redis:6379/0
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-sk-test}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-sk-test}
+      APP_ENV: development
+      DEBUG: "true"
+      LOG_LEVEL: INFO
+      ENABLE_MOCK_EHR: "true"
+      SECRET_KEY: dev-secret-key-change-in-production
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  postgres_data:

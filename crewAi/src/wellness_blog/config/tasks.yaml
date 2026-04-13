@@ -1,0 +1,40 @@
+analysis_task:
+  description: >
+    Analyze the following user profile:
+    - Mood: {current_mood} (Intensity: {intensity})
+    - Trigger: {primary_trigger}
+    - Coping Style: {preferred_coping_style}
+
+    Extract the core emotional need and determine the exact tone required. For a highly anxious user, the tone should be grounding and calming. For a mildly stressed user, it can be more motivational.
+  expected_output: >
+    A 3-part 'Tone and Strategy Brief' containing:
+    1. Empathy statement (how to validate their feelings).
+    2. Tone directives (e.g., "Use short sentences, avoid toxic positivity").
+    3. Content focus (what kind of advice to prioritize).
+
+research_task:
+  description: >
+    Using your search tools, find 3-4 specific coping techniques or mental wellness facts that are relevant to this user's trigger ({primary_trigger}) and match their preferred coping style ({preferred_coping_style}). Focus on recent, evidence-based practices.
+  expected_output: >
+    A 'Research Dossier' containing actionable steps for 3 coping techniques.
+
+outlining_task:
+  description: >
+    Review the 'Tone and Strategy Brief' and the 'Research Dossier'. Create a structured outline for a blog post. Ensure the flow is suitable for the user's current mood.
+  expected_output: >
+    A complete 'Blog Outline' with section headers and bullet points of what to cover in each section.
+
+drafting_task:
+  description: >
+    Using the 'Blog Outline', write the first draft of the blog post. Adhere strictly to the tone specified in the 'Tone and Strategy Brief'.
+  expected_output: >
+    A warm, validating, and informative blog post draft in markdown format.
+
+editing_task:
+  description: >
+    Review the blog draft. 
+    1. Ensure the length is aligned with the user's preference: {preferred_length}.
+    2. Check for emotional safety: Remove any prescriptive medical advice or "toxic positivity".
+    3. Ensure formatting is clean markdown.
+  expected_output: >
+    The final, polished markdown blog post ready for publishing.

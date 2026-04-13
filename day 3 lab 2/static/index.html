@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Graph UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="blob-c">
+        <div class="shape-blob"></div>
+        <div class="shape-blob one"></div>
+        <div class="shape-blob two"></div>
+    </div>
+
+    <div class="container fade-in">
+        <header>
+            <div class="header-content">
+                <div class="icon">✨</div>
+                <h1>Intelligent Sentiment Router</h1>
+                <p>LangGraph-powered intelligent routing layer that conditionally evaluates semantic intent via Hugging Face models.</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="input-section glass-panel">
+                <label for="query">Enter user query or feedback</label>
+                <textarea id="query" rows="4" placeholder="E.g., I absolutely love this platform! It's completely changed my workflow."></textarea>
+                
+                <div class="example-pills">
+                    <span class="pill" onclick="setExample('I absolutely love this new feature, amazing job team!')">
+                        🌟 Positive
+                    </span>
+                    <span class="pill" onclick="setExample('My package never arrived and the tracking is confusing.')">
+                        🚨 Negative
+                    </span>
+                    <span class="pill" onclick="setExample('I want to update my billing address.')">
+                        😐 Neutral
+                    </span>
+                </div>
+
+                <button id="processBtn" class="primary-btn">
+                    <span>Process Graph</span>
+                    <div class="spinner" id="spinner" style="display: none;"></div>
+                </button>
+            </div>
+
+            <div id="resultSection" class="result-section glass-panel hidden">
+                <div class="result-header">
+                    <h2>Graph Analysis Complete</h2>
+                    <div id="sentimentBadge" class="badge">sentiment</div>
+                </div>
+
+                <div class="path-visual">
+                    <div class="node completed">START</div>
+                    <div class="connector completed-connector"></div>
+                    <div class="node completed">analyze_sentiment</div>
+                    <div class="connector completed-connector"></div>
+                    <div id="dynamicNode" class="node active-branch">router</div>
+                    <div class="connector completed-connector"></div>
+                    <div class="node completed">END</div>
+                </div>
+
+                <div class="response-card">
+                    <h3>Response Sent to User:</h3>
+                    <p id="responseText">response here...</p>
+                    <div class="meta-data">
+                        <strong>Path Executed: </strong> <span id="pathTaken">...</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

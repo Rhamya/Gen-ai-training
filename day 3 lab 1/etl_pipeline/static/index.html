@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangGraph Data Pipeline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+
+    <main class="container glass-panel">
+        <header>
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h1>LangGraph ETL</h1>
+            <p>A beautiful, smart data pipeline engine.</p>
+        </header>
+
+        <section class="upload-section" id="uploadZone">
+            <div class="upload-content">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                <h3>Upload CSV File</h3>
+                <p>Drag and drop or click to browse</p>
+                <input type="file" id="fileInput" accept=".csv" hidden>
+            </div>
+        </section>
+
+        <section class="status-tracker hidden" id="statusTracker">
+            <div class="step pending" id="step-extract">
+                <div class="step-icon">1</div>
+                <div class="step-label">Extracting</div>
+            </div>
+            <div class="connector pending" id="conn1"></div>
+            <div class="step pending" id="step-transform">
+                <div class="step-icon">2</div>
+                <div class="step-label">Transforming</div>
+            </div>
+            <div class="connector pending" id="conn2"></div>
+            <div class="step pending" id="step-load">
+                <div class="step-icon">3</div>
+                <div class="step-label">Loading</div>
+            </div>
+        </section>
+
+        <div class="error-box hidden" id="errorBox"></div>
+
+        <section class="actions hidden" id="actionSection">
+            <a href="#" class="btn primary-btn" id="downloadBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Download Clean Data
+            </a>
+            <button class="btn secondary-btn" id="resetBtn">Process Another</button>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

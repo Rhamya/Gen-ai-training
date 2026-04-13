@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+transformers
+torch
+pydantic
+langgraph
+langchain-core
+tf-keras
+scipy
